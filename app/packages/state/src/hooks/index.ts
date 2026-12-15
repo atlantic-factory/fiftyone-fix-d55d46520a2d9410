@@ -52,6 +52,7 @@ export { default as useNotification } from "./useNotification";
 export * from "./useOnSelectLabel";
 export { default as usePanel } from "./usePanel";
 export { default as useQueryPerformance } from "./useQueryPerformance";
+export { default as useRefetchModalSample } from "./useRefetchModalSample";
 export { default as useRefresh } from "./useRefresh";
 export * from "./useRefreshSample";
 export * from "./useRenderConfig3d";

@@ -79,10 +79,14 @@ class ReloadDataset extends Operator {
     });
   }
   useHooks() {
-    return { refresh: fos.useRefresh() };
+    return {
+      refresh: fos.useRefresh(),
+      refetchModalSample: fos.useRefetchModalSample(),
+    };
   }
   async execute({ hooks }) {
     hooks.refresh();
+    await hooks.refetchModalSample();
   }
 }
 class ReloadPlugins extends Operator {
