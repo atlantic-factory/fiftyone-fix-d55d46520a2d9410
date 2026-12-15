@@ -187,6 +187,38 @@ export const modalSampleView = selector({
   ],
 });
 
+type ModalSampleVariables = VariablesOf<mainSampleQuery> | null;
+
+/**
+ * The variables of the modal sample query, or null when no sample is open.
+ */
+export const modalSampleVariables = selector<ModalSampleVariables>({
+  key: "modalSampleVariables",
+  get: ({ get }) => {
+    const current = get(modalSelector);
+
+    if (current === null || current === undefined) return null;
+
+    const slice = get(groupSlice);
+    const sliceSelect = get(modalGroupSlice);
+
+    if (get(hasGroupSlices) && (!slice || !sliceSelect)) {
+      return null;
+    }
+
+    return {
+      dataset: get(datasetName),
+      view: get(modalSampleView),
+      filter: {
+        id: current.id,
+        group: slice
+          ? { slice, slices: [sliceSelect], id: get(groupId) }
+          : null,
+      },
+    };
+  },
+});
+
 /**
  * The modal sample as fetched: without the active task's hidden fields,
  * with every other field (see `modalSample`).
@@ -213,29 +245,7 @@ export const fetchedModalSample = graphQLSelector<
 
     return mapSampleResponse(data.sample) as ModalSample;
   },
-  variables: ({ get }) => {
-    const current = get(modalSelector);
-
-    if (current === null || current === undefined) return null;
-
-    const slice = get(groupSlice);
-    const sliceSelect = get(modalGroupSlice);
-
-    if (get(hasGroupSlices) && (!slice || !sliceSelect)) {
-      return null;
-    }
-
-    return {
-      dataset: get(datasetName),
-      view: get(modalSampleView),
-      filter: {
-        id: current.id,
-        group: slice
-          ? { slice, slices: [sliceSelect], id: get(groupId) }
-          : null,
-      },
-    };
-  },
+  variables: ({ get }) => get(modalSampleVariables),
 });
 
 /**
